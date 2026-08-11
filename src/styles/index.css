@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  width: 100%;
+  height: 100vh; /* Kunci menjadi persis setinggi layar viewport */
+  overflow: hidden; /* Dilarang men-scroll */
+  font-family: 'Outfit', sans-serif;
+  background-color: #050505;
+  color: #fff;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+}
+
+/* Canvas menutupi seluruh layar penuh tanpa ikut ter-scroll */
+.webgl-canvas {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 1; 
+}
+
+.app-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+/* --- Instruksi UI Melayang --- */
+.ui-overlay {
+  position: absolute;
+  bottom: 40px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+}
+.pointer-none {
+  pointer-events: none; /* Mouse bisa tembus ke canvas */
+}
+
+.instruction-box {
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 15px 30px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  animation: float 3s ease-in-out infinite;
+}
+
+.instruction-box p {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.instruction-box small {
+  color: #a1a1aa;
+  font-size: 0.9rem;
+}
+
+/* --- HTML Panel 3D (dari @react-three/drei) --- */
+.html-panel-container {
+  /* Memastikan panel bisa di-klik jika muncul */
+  pointer-events: auto;
+  opacity: 0; /* Awalnya tidak terlihat, nanti dibantu GSAP/React */
+  transform: translate3d(0,0,0);
+}
+
+.info-card {
+  background: rgba(20, 20, 20, 0.7); 
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 3.5rem; /* Diperbesar */
+  border-radius: 25px; /* Sedikit lebih melengkung */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  width: 460px; /* Lebar dibesarkan untuk memuat lebih banyak teks nyaman */
+  color: #fff;
+  cursor: default;
+}
+
+.info-card h2 {
+  font-size: 2.1rem; /* Judul lebih besar */
+  font-weight: 800;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #ffffff 0%, #a5a5a5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.info-card p {
+  font-size: 1.15rem; /* Paragraf lebih besar nilainya */
+  line-height: 1.7;
+  color: #d4d4d8;
+  margin-bottom: 1rem;
+}
+
+.skills-list {
+  list-style: none;
+  font-size: 1.15rem; /* Membesarkan list item */
+  line-height: 2;
+  color: #d4d4d8;
+  margin-bottom: 1rem;
+}
+.skills-list li::before {
+  content: "⚡ ";
+  color: #6366f1;
+}
+
+.contact-btn {
+  width: 100%;
+  margin-top: 1rem;
+  background-color: #6366f1; 
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-btn:hover {
+  background-color: #4f46e5;
+  transform: translateY(-2px);
+}
+
+/* Tombol Tutup Panel */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Tombol Floating HTML untuk Trigger */
+.trigger-btn {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1.5rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  animation: floatBtn 2.5s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+  pointer-events: auto; /* Wajib auto agar bisa diklik */
+}
+
+.trigger-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.15);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+}
+
+@keyframes floatBtn {
+  0% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-8px) scale(1.05); }
+  100% { transform: translateY(0px) scale(1); }
+}

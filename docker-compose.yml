@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  frontend-3d:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: animation-web-app
+    ports:
+      - "9005:80"
+    restart: no
+    environment:
+      - NODE_ENV=production
